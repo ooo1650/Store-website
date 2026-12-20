@@ -1,0 +1,177 @@
+/* ---------- header ---------- */
+.sf-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: color-mix(in srgb, var(--ps-surface) 92%, transparent);
+  backdrop-filter: saturate(1.4) blur(12px);
+  border-bottom: var(--ps-border);
+}
+.sf-header-inner {
+  height: var(--sf-header-h);
+  display: flex;
+  align-items: center;
+  gap: var(--ps-space-4);
+}
+.sf-logo {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  text-decoration: none;
+  line-height: 1;
+  white-space: nowrap;
+  min-height: 44px;
+  align-items: center;
+}
+.sf-logo b {
+  font-family: var(--ps-font-display);
+  font-stretch: 62%;
+  font-weight: 850;
+  font-size: 28px;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+.sf-logo i {
+  width: 8px;
+  height: 22px;
+  background: var(--ps-accent);
+  transform: skewX(-18deg);
+  margin: 0 4px;
+  display: inline-block;
+}
+.sf-logo span {
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.sf-nav {
+  display: none;
+  gap: var(--ps-space-1);
+  margin-left: var(--ps-space-4);
+}
+.sf-nav a {
+  text-decoration: none;
+  font-size: var(--ps-text-sm);
+  font-weight: 600;
+  padding: 0 12px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--ps-radius-pill);
+}
+.sf-nav a:hover {
+  background: var(--ps-paper);
+}
+.sf-header-tools {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--ps-space-1);
+}
+.sf-search {
+  display: none;
+  position: relative;
+}
+.sf-search input {
+  width: 240px;
+  min-height: 40px;
+  padding: 0 16px 0 40px;
+  border-radius: var(--ps-radius-pill);
+  border: var(--ps-border);
+  background: var(--ps-paper);
+  font: inherit;
+  font-size: var(--ps-text-sm);
+  color: var(--ps-ink);
+}
+.sf-search input:focus {
+  outline: none;
+  border-color: var(--ps-ink);
+  box-shadow: 0 0 0 3px var(--ps-focus);
+}
+.sf-search svg {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--ps-muted);
+  pointer-events: none;
+}
+.sf-icon-btn {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  border-radius: var(--ps-radius-pill);
+  background: transparent;
+  cursor: pointer;
+  text-decoration: none;
+}
+.sf-icon-btn:hover {
+  background: var(--ps-paper);
+}
+.sf-count {
+  position: absolute;
+  top: 4px;
+  right: 2px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 18px;
+  text-align: center;
+}
+.sf-mobile-search {
+  padding-bottom: var(--ps-space-3);
+}
+.sf-mobile-search form {
+  display: flex;
+  gap: var(--ps-space-2);
+}
+.sf-mobile-search .ps-input {
+  border-radius: var(--ps-radius-pill);
+}
+@media (min-width: 1024px) {
+  .sf-nav {
+    display: flex;
+  }
+  .sf-search {
+    display: block;
+  }
+  .sf-only-mobile {
+    display: none !important;
+  }
+}
+@media (max-width: 1023px) {
+  .sf-only-desktop {
+    display: none !important;
+  }
+}
+.sf-promo {
+  background: var(--ps-ink);
+  color: var(--ps-paper);
+  font-size: var(--ps-text-xs);
+  font-weight: 500;
+  text-align: center;
+  padding: 8px var(--sf-gutter);
+  letter-spacing: 0.02em;
+}
+.sf-promo a {
+  color: inherit;
+  font-weight: 600;
+}
+/* one pop when the bag count goes up (HeaderTools remounts the badge with a new key) */
+.sf-count--bump {
+  animation: sf-bump var(--ps-dur) var(--ps-ease);
+}
+@keyframes sf-bump {
+  40% {
+    transform: scale(1.16);
+  }
+}

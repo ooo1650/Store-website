@@ -1,0 +1,80 @@
+/* [project]/storefront/app/styles/states.css [app-client] (css) */
+.sf-state {
+  text-align: center;
+  justify-items: center;
+  gap: var(--ps-space-3);
+  padding: var(--ps-space-7) var(--ps-space-4);
+  border-radius: var(--ps-radius-lg);
+  background: var(--ps-surface);
+  border: var(--ps-border);
+  display: grid;
+}
+
+.sf-state h2, .sf-state h3 {
+  font-size: var(--ps-text-lg);
+  font-weight: 700;
+}
+
+.sf-state p {
+  color: var(--ps-muted);
+  max-width: 40ch;
+}
+
+.sf-state--error {
+  background: var(--ps-danger-soft);
+  border-color: #0000;
+}
+
+.sf-state--error p {
+  color: var(--ps-ink-soft);
+}
+
+.sf-state--error .sf-icon-circle {
+  background: var(--ps-surface);
+  color: var(--ps-danger);
+}
+
+.sf-alert {
+  gap: var(--ps-space-3);
+  padding: var(--ps-space-3) var(--ps-space-4);
+  border-radius: var(--ps-radius-md);
+  background: var(--ps-danger-soft);
+  color: var(--ps-ink);
+  font-size: var(--ps-text-sm);
+  align-items: flex-start;
+  display: flex;
+}
+
+.sf-alert svg {
+  color: var(--ps-danger);
+  flex: none;
+  margin-top: 2px;
+}
+
+.sf-alert--warn {
+  background: var(--ps-warning-soft);
+}
+
+.sf-alert--warn svg {
+  color: #8a5f00;
+}
+
+.sf-alert--ok {
+  background: var(--ps-success-soft);
+}
+
+.sf-alert--ok svg {
+  color: var(--ps-success);
+}
+
+.sf-skel-card {
+  gap: 8px;
+  display: grid;
+}
+
+.sf-skel-card .ps-skeleton:first-child {
+  aspect-ratio: 1;
+  border-radius: var(--ps-radius-lg);
+}
+
+/*# sourceMappingURL=storefront_app_styles_states_css_1igg3k2-ikub5._.single.css.map*/

@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 1, "column": 0}, "map": {"version":3,"sources":["turbopack:///[project]/storefront/app/styles/page-transitions.css"],"sourcesContent":["/* ---------- page changes (components/PageTransition.tsx) ----------\n   Leaving page: 140 ms fade, ease-in. New page: 250 ms fade + 8 px rise, ease-out, starting as the old one goes.\n   The rest of the document (header, footer) doesn't animate. */\n::view-transition-old(root),\n::view-transition-new(root) {\n  animation: none;\n}\n::view-transition-old(.sf-page-out) {\n  animation: sf-page-out var(--ps-dur-exit) var(--ps-ease-in) both;\n}\n::view-transition-new(.sf-page-in) {\n  animation: sf-page-in var(--ps-dur-slow) var(--ps-ease) 60ms both;\n}\n@keyframes sf-page-out {\n  to {\n    opacity: 0;\n  }\n}\n@keyframes sf-page-in {\n  from {\n    opacity: 0;\n    transform: translateY(8px);\n  }\n}\n@media (prefers-reduced-motion: reduce) {\n  ::view-transition-group(*),\n  ::view-transition-old(*),\n  ::view-transition-new(*) {\n    animation: none !important;\n  }\n}\n"],"names":[],"mappings":"AAGA;;;;AAAA;;;;AAIA;;;;AAGA;;;;AAGA;;;;;;AAKA;;;;;;;AAMA;EACE;;;;EAAA;;;;EAAA"}}]
+}

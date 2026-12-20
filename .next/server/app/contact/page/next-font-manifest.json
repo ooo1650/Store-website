@@ -1,0 +1,11 @@
+{
+  "pages": {},
+  "app": {
+    "[project]/storefront/app/contact/page": [
+      "static/media/archivo_latin_wdth_normal-s.p.1h4hl0m83hjjz.woff2",
+      "static/media/inter_latin_wght_normal-s.p.0gsaq8ukbf34m.woff2"
+    ]
+  },
+  "appUsingSizeAdjust": true,
+  "pagesUsingSizeAdjust": false
+}

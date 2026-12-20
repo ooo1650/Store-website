@@ -1,0 +1,3 @@
+# Cloudflare Pages redirects (the static export has no server; next.config redirects only apply in development).
+/search  /shoes  301
+/shop    /shoes  301

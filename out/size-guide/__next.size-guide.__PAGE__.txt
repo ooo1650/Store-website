@@ -1,0 +1,29 @@
+2:"$Sreact.fragment"
+3:"/_next/static/chunks/12zzghlqdi8c5.js"
+4:I[39756,["$3"],"default"]
+5:I[37457,["$3"],"default"]
+a:"/_next/static/chunks/1w3tral1_ns98.js"
+b:"/_next/static/chunks/14bc7wb6xvu16.js"
+c:"/_next/static/chunks/1sqi0x4qdv35f.js"
+d:I[22016,["$a","$b","$c"],""]
+e:I[37404,["$a","$b","$c"],"SizeChartTable"]
+f:I[97367,["$3"],"OutletBoundary"]
+10:"$Sreact.suspense"
+13:"ViewportBoundary"
+14:I[97367,["$3"],"$13"]
+15:"MetadataBoundary"
+16:I[97367,["$3"],"$15"]
+17:I[27201,["$3"],"IconMark"]
+7:X
+7:C
+8:X
+9:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","div",null,{"className":"sf-wrap","style":{"display":"grid","gap":32},"children":[["$","header",null,{"className":"sf-page-head","children":[["$","nav",null,{"aria-label":"Breadcrumb","children":["$","ol",null,{"className":"sf-crumbs","children":[["$","li",null,{"children":["$","$Ld",null,{"href":"/","children":"Home"}]}],["$","li",null,{"aria-current":"page","children":"Size guide"}]]}]}],["$","p",null,{"className":"sf-kicker","children":"Fit"}],["$","h1",null,{"className":"ps-display","children":"Size guide"}],["$","p",null,{"className":"sf-lede","children":"Our sizes are labelled in EU. Measure your foot, pick your brand, find your row."}]]}],[["$","div",null,{"style":{"maxWidth":820},"children":["$","$Le",null,{}]}],["$","div",null,{"className":"sf-prose","children":["$","p",null,{"children":["Still unsure? Order your usual size: if it doesn't fit, we'll swap it. See"," ",["$","$Ld",null,{"href":"/exchange-returns","children":"exchange & returns"}],"."]}]}]]]}],[["$","script","script-0",{"src":"/_next/static/chunks/1sqi0x4qdv35f.js","async":true}]],["$","$Lf",null,{"children":["$","$10",null,{"name":"Next.MetadataOutlet","children":"$@11"}]}]]}],"p":"$@12","v":null,"s":"$8"}}]]
+1:[["children",{"s":"size-guide","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L4",null,{"parallelRouterKey":"children","template":["$","$L5",null,{}]}]]}],"p":"$@6","v":"$7","s":"$8"},"c":"$Q9"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L14",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1"}],["$","meta","2",{"name":"theme-color","content":"#F6F5F2"}]]}],["$","$L16",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$10",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Size guide · Premium Shoe"}],["$","meta","1",{"name":"description","content":"EU, UK and US shoe size conversion by brand, with foot length in centimetres."}],["$","meta","2",{"name":"application-name","content":"Premium Shoe"}],["$","link","3",{"rel":"canonical","href":"http://localhost:3000/size-guide"}],["$","meta","4",{"name":"format-detection","content":"telephone=no"}],["$","meta","5",{"property":"og:title","content":"Size guide · Premium Shoe"}],["$","meta","6",{"property":"og:description","content":"EU, UK and US shoe size conversion by brand, with foot length in centimetres."}],["$","meta","7",{"property":"og:site_name","content":"Premium Shoe"}],["$","meta","8",{"property":"og:locale","content":"en_NP"}],["$","meta","9",{"property":"og:image","content":"http://localhost:3000/opengraph-image?2d3562b81df07bcc"}],["$","meta","10",{"property":"og:image:type","content":"image/png"}],["$","meta","11",{"property":"og:image:width","content":"1200"}],["$","meta","12",{"property":"og:image:height","content":"630"}],["$","meta","13",{"property":"og:image:alt","content":"Premium Shoe: genuine sports shoes in Kathmandu"}],["$","meta","14",{"property":"og:type","content":"website"}],["$","meta","15",{"name":"twitter:card","content":"summary_large_image"}],["$","meta","16",{"name":"twitter:title","content":"Size guide · Premium Shoe"}],["$","meta","17",{"name":"twitter:description","content":"EU, UK and US shoe size conversion by brand, with foot length in centimetres."}],["$","meta","18",{"name":"twitter:image","content":"http://localhost:3000/opengraph-image?2d3562b81df07bcc"}],["$","meta","19",{"name":"twitter:image:alt","content":"Premium Shoe: genuine sports shoes in Kathmandu"}],["$","meta","20",{"name":"twitter:image:type","content":"image/png"}],["$","meta","21",{"name":"twitter:image:width","content":"1200"}],["$","meta","22",{"name":"twitter:image:height","content":"630"}],["$","link","23",{"rel":"icon","href":"/icon.svg?icon.3033c86uhinh4.svg","sizes":"any","type":"image/svg+xml"}],["$","$L17","24",{}]]}]}],null]}],["$","meta",null,{"name":"next-size-adjust","content":""}]]}],"p":"$@18","v":null,"s":"$8"}},"u":"$@19","b":"qwJVibUPoE3BlAnmf1-iz"}
+11:null
+19:true
+8:300
+8:C
+6:"$undefined"
+18:"$undefined"
+12:"$undefined"

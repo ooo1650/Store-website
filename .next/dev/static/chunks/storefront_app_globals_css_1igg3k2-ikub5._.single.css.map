@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 1, "column": 0}, "map": {"version":3,"sources":["turbopack:///[project]/storefront/app/globals.css"],"sourcesContent":["/* Premium Shoe website styles. Rules: storefront/DESIGN.md. Tokens: packages/brand/tokens.css. Prefix: sf-. */\n/* Pieces in cascade order: later files win. Add a rule to the piece for its screen. */\n\n@import \"./styles/base.css\";\n@import \"./styles/layout.css\";\n@import \"./styles/header.css\";\n@import \"./styles/overlays.css\";\n@import \"./styles/home-hero.css\";\n@import \"./styles/product-card.css\";\n@import \"./styles/home-sections.css\";\n@import \"./styles/footer.css\";\n@import \"./styles/states.css\";\n@import \"./styles/listing.css\";\n@import \"./styles/product-page.css\";\n@import \"./styles/bag.css\";\n@import \"./styles/checkout.css\";\n@import \"./styles/order-track.css\";\n@import \"./styles/prose.css\";\n@import \"./styles/promotions.css\";\n@import \"./styles/gestures.css\";\n@import \"./styles/page-transitions.css\";\n"],"names":[],"mappings":""}}]
+}

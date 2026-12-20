@@ -1,0 +1,63 @@
+/* ---------- prose pages ---------- */
+.sf-prose {
+  max-width: 72ch;
+  display: grid;
+  gap: var(--ps-space-4);
+  color: var(--ps-ink-soft);
+}
+.sf-prose h2 {
+  font-size: var(--ps-text-xl);
+  font-weight: 700;
+  color: var(--ps-ink);
+  margin-top: var(--ps-space-4);
+}
+.sf-prose ul,
+.sf-prose ol {
+  margin: 0;
+  padding-left: 1.25em;
+  display: grid;
+  gap: 6px;
+}
+.sf-prose a {
+  color: var(--ps-ink);
+  text-underline-offset: 3px;
+}
+.sf-contact-grid {
+  display: grid;
+  gap: var(--ps-space-3);
+}
+@media (min-width: 768px) {
+  .sf-contact-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.sf-contact-card {
+  display: flex;
+  gap: var(--ps-space-4);
+  align-items: flex-start;
+  padding: var(--ps-space-5);
+  border-radius: var(--ps-radius-lg);
+  background: var(--ps-surface);
+  border: var(--ps-border);
+  text-decoration: none;
+}
+.sf-contact-card b {
+  display: block;
+}
+.sf-contact-card span {
+  color: var(--ps-ink-soft);
+  font-size: var(--ps-text-sm);
+}
+a.sf-contact-card:hover {
+  border-color: var(--ps-ink);
+}
+.ps-chip[aria-current="true"] {
+  background: var(--ps-ink);
+  color: var(--ps-paper);
+  border-color: var(--ps-ink);
+}
+@media (max-width: 1023px) {
+  body:has(.sf-buybar) .sf-footer {
+    padding-bottom: calc(120px + env(safe-area-inset-bottom));
+  }
+}

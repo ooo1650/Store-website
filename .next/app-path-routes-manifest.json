@@ -1,0 +1,21 @@
+{
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/about/page": "/about",
+  "/checkout/page": "/checkout",
+  "/contact/page": "/contact",
+  "/exchange-returns/page": "/exchange-returns",
+  "/icon.svg/route": "/icon.svg",
+  "/opengraph-image/route": "/opengraph-image",
+  "/order/page": "/order",
+  "/page": "/",
+  "/pre-order/page": "/pre-order",
+  "/privacy/page": "/privacy",
+  "/robots.txt/route": "/robots.txt",
+  "/shoes/[slug]/page": "/shoes/[slug]",
+  "/shoes/page": "/shoes",
+  "/sitemap.xml/route": "/sitemap.xml",
+  "/size-guide/page": "/size-guide",
+  "/terms/page": "/terms",
+  "/track/page": "/track"
+}

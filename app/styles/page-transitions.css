@@ -1,0 +1,31 @@
+/* ---------- page changes (components/PageTransition.tsx) ----------
+   Leaving page: 140 ms fade, ease-in. New page: 250 ms fade + 8 px rise, ease-out, starting as the old one goes.
+   The rest of the document (header, footer) doesn't animate. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+::view-transition-old(.sf-page-out) {
+  animation: sf-page-out var(--ps-dur-exit) var(--ps-ease-in) both;
+}
+::view-transition-new(.sf-page-in) {
+  animation: sf-page-in var(--ps-dur-slow) var(--ps-ease) 60ms both;
+}
+@keyframes sf-page-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes sf-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

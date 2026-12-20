@@ -1,0 +1,68 @@
+/* [project]/storefront/app/styles/base.css [app-client] (css) */
+:root {
+  --ps-font-display: var(--sf-font-archivo), "Arial Narrow", Impact, sans-serif;
+  --ps-font-ui: var(--sf-font-inter), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --sf-accent-text: #b8400f;
+  --sf-gutter: 16px;
+  --sf-max: 1280px;
+  --sf-header-h: 64px;
+  --sf-section-gap: var(--ps-space-7);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --sf-gutter: 24px;
+    --sf-section-gap: var(--ps-space-8);
+  }
+}
+
+@media (min-width: 1200px) {
+  :root {
+    --sf-gutter: 32px;
+  }
+}
+
+html {
+  scroll-padding-top: calc(var(--sf-header-h) + 16px);
+}
+
+body {
+  flex-direction: column;
+  min-height: 100dvh;
+  display: flex;
+  overflow-x: clip;
+}
+
+#sf-shell {
+  flex-direction: column;
+  flex: 1;
+  display: flex;
+}
+
+main {
+  flex: 1;
+}
+
+.ps-display {
+  word-spacing: .08em;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ps-accent);
+  outline-offset: 2px;
+}
+
+/*# sourceMappingURL=storefront_app_styles_base_css_1igg3k2-ikub5._.single.css.map*/

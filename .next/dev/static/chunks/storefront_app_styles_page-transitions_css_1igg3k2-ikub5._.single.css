@@ -1,0 +1,45 @@
+/* [project]/storefront/app/styles/page-transitions.css [app-client] (css) */
+::view-transition-old(root) {
+  animation: none;
+}
+
+::view-transition-new(root) {
+  animation: none;
+}
+
+::view-transition-old(.sf-page-out) {
+  animation: sf-page-out var(--ps-dur-exit) var(--ps-ease-in) both;
+}
+
+::view-transition-new(.sf-page-in) {
+  animation: sf-page-in var(--ps-dur-slow) var(--ps-ease) 60ms both;
+}
+
+@keyframes sf-page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes sf-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*) {
+    animation: none !important;
+  }
+
+  ::view-transition-old(*) {
+    animation: none !important;
+  }
+
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/*# sourceMappingURL=storefront_app_styles_page-transitions_css_1igg3k2-ikub5._.single.css.map*/

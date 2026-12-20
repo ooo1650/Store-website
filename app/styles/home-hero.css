@@ -1,0 +1,269 @@
+/* ---------- hero ---------- */
+.sf-hero {
+  padding-top: var(--ps-space-5);
+}
+.sf-hero-slide {
+  display: grid;
+  gap: var(--ps-space-5);
+  align-items: center;
+}
+.sf-hero-copy {
+  display: grid;
+  gap: var(--ps-space-4);
+  align-content: center;
+  order: 2;
+}
+.sf-hero-copy h1,
+.sf-hero-copy h2 {
+  font-size: var(--ps-display-lg);
+}
+.sf-hero-price {
+  font-size: var(--ps-text-lg);
+  font-weight: 600;
+}
+.sf-hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ps-space-3);
+  margin-top: var(--ps-space-2);
+}
+.sf-hero-art {
+  position: relative;
+  aspect-ratio: 5 / 4;
+  background: var(--ps-stone);
+  border-radius: var(--ps-radius-lg);
+  overflow: hidden;
+  order: 1;
+}
+.sf-hero-word {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  top: 4%;
+  translate: -50% 0;
+  font-family: var(--ps-font-display);
+  font-stretch: 62%;
+  font-weight: 850;
+  font-size: clamp(64px, 16vw, 168px);
+  line-height: 0.8;
+  color: rgb(14 14 16 / 0.07);
+  text-transform: uppercase;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+/* accent "floor" in front of the photo, so the tilted photo square (same stone as the panel) never shows an edge */
+.sf-hero-art::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 12%;
+  bottom: 20%;
+  width: 44%;
+  height: 12px;
+  background: var(--ps-accent);
+  transform: skewX(-18deg);
+  border-radius: 2px;
+}
+.sf-hero-shoe {
+  position: absolute;
+  inset: 8% 6% 6%;
+  z-index: 2; /* above the faint word and the accent floor, which sit behind the shoe */
+  rotate: -12deg;
+  animation: sf-float 6s ease-in-out infinite;
+}
+.sf-hero-shoe img {
+  object-fit: contain;
+}
+@keyframes sf-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sf-hero-shoe {
+    animation: none;
+  }
+}
+.sf-hero-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--ps-space-2);
+  margin-top: var(--ps-space-4);
+}
+.sf-dot-btn {
+  width: 44px;
+  height: 44px;
+  display: inline-grid;
+  place-items: center;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  padding: 0;
+}
+.sf-dot-btn span {
+  width: 10px;
+  height: 10px;
+  border-radius: 99px;
+  background: var(--ps-line);
+  transition:
+    width var(--ps-dur) var(--ps-ease),
+    background var(--ps-dur);
+}
+.sf-dot-btn[aria-current="true"] span {
+  width: 28px;
+  background: var(--ps-ink);
+}
+@media (min-width: 900px) {
+  .sf-hero-slide {
+    grid-template-columns: 5fr 6fr;
+    gap: var(--ps-space-7);
+  }
+  .sf-hero-copy {
+    order: 1;
+  }
+  .sf-hero-art {
+    order: 2;
+  }
+}
+
+/* ---------- chips row ---------- */
+.sf-chips {
+  display: flex;
+  gap: var(--ps-space-2);
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 8px var(--sf-gutter);
+  margin-inline: calc(-1 * var(--sf-gutter));
+  scroll-padding-inline: var(--sf-gutter);
+}
+.sf-chips::-webkit-scrollbar {
+  display: none;
+}
+.sf-chips .ps-chip {
+  height: 40px;
+  padding: 0 18px;
+}
+
+/* ---------- category tiles ---------- */
+/* Phones: one swipeable row (about 2.4 tiles showing, so the cut-off tile says "there's more") instead of a
+   2-column grid that costs a full screen of scrolling. Tablets and up: the grid. */
+.sf-cats {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 40%;
+  gap: var(--ps-space-3);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--sf-gutter);
+  scrollbar-width: none;
+  margin: 0 calc(-1 * var(--sf-gutter));
+  padding: 0 var(--sf-gutter) 4px;
+  overscroll-behavior-x: contain;
+}
+.sf-cats::-webkit-scrollbar {
+  display: none;
+}
+.sf-cats > li {
+  scroll-snap-align: start;
+}
+@media (min-width: 768px) {
+  .sf-cats {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--ps-space-4);
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+  }
+}
+.sf-cat {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  border-radius: var(--ps-radius-lg);
+  overflow: hidden;
+  background: var(--ps-stone);
+  text-decoration: none;
+  transition:
+    transform var(--ps-dur) var(--ps-ease),
+    box-shadow var(--ps-dur) var(--ps-ease);
+}
+.sf-cat img {
+  object-fit: contain;
+  padding: 12%;
+  transition: transform var(--ps-dur) var(--ps-ease);
+}
+.sf-cat-label {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 8px;
+}
+.sf-cat-label b {
+  font-family: var(--ps-font-display);
+  font-stretch: 62%;
+  font-weight: 850;
+  font-size: clamp(24px, 5vw, 34px);
+  text-transform: uppercase;
+  line-height: 0.9;
+}
+.sf-cat-label span {
+  font-size: var(--ps-text-xs);
+  color: var(--ps-ink-soft);
+  font-weight: 600;
+}
+@media (max-width: 767px) {
+  .sf-cat {
+    aspect-ratio: 4 / 5;
+  }
+  .sf-cat img {
+    padding: 10% 10% 34%;
+  }
+  .sf-cat-label {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    flex-direction: column;
+    align-items: start;
+    gap: 4px;
+  }
+  .sf-cat-label b {
+    font-size: 24px;
+  }
+}
+@media (hover: hover) {
+  .sf-cat:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--ps-shadow-lift);
+  }
+  .sf-cat:hover img {
+    transform: scale(1.05) rotate(-4deg);
+  }
+}
+/* brand · sport groups with the name above it, not with the price below */
+.sf-hero-copy .sf-meta {
+  margin-top: calc(-1 * var(--ps-space-2));
+}
+
+/* changing slide: the new picture slides in from the side it came from (--dir: 1 next, -1 back). Only after the
+   visitor changes slide (data-dir), so the first paint and LCP are never held back. The image is keyed by slide, so
+   this replays on every change. */
+@keyframes sf-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(calc(var(--dir, 1) * 32px));
+  }
+}
+.sf-hero[data-dir] .sf-hero-shoe img,
+.sf-hero[data-dir] .sf-slide-img {
+  animation: sf-slide-in var(--ps-dur-slow) var(--ps-ease) both;
+}

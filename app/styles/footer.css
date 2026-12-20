@@ -1,0 +1,85 @@
+/* ---------- footer ---------- */
+.sf-footer {
+  margin-top: var(--sf-section-gap);
+  background: var(--ps-ink);
+  color: var(--ps-paper);
+  padding: var(--ps-space-7) 0 calc(var(--ps-space-6) + env(safe-area-inset-bottom));
+}
+.sf-footer a {
+  color: var(--ps-paper);
+}
+.sf-footer-grid {
+  display: grid;
+  gap: var(--ps-space-6);
+}
+/* phones: shop details and contact full width, then Shop and Help side by side (half the scrolling) */
+@media (max-width: 767px) {
+  .sf-footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--ps-space-6) var(--ps-space-4);
+  }
+  .sf-footer-grid > :nth-child(-n + 2) {
+    grid-column: 1 / -1;
+  }
+  .sf-footer .sf-footer-contact ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--ps-space-5);
+  }
+  .sf-footer-base {
+    flex-direction: column;
+  }
+}
+@media (min-width: 768px) {
+  .sf-footer-grid {
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  }
+}
+.sf-footer h2 {
+  font-size: var(--ps-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #b9b7b2;
+  margin-bottom: var(--ps-space-3);
+  font-weight: 600;
+}
+.sf-footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+.sf-footer li a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  text-decoration: none;
+  font-size: var(--ps-text-sm);
+}
+.sf-footer li a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.sf-footer address {
+  font-style: normal;
+  display: grid;
+  gap: var(--ps-space-2);
+  font-size: var(--ps-text-sm);
+  color: #dcdad5;
+}
+.sf-footer .sf-logo b,
+.sf-footer .sf-logo span {
+  color: var(--ps-paper);
+}
+.sf-footer-base {
+  margin-top: var(--ps-space-7);
+  padding-top: var(--ps-space-5);
+  border-top: 1px solid #2a2a30;
+  font-size: var(--ps-text-xs);
+  color: #b9b7b2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--ps-space-2);
+}

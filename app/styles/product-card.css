@@ -1,0 +1,212 @@
+/* ---------- product grid + card ---------- */
+.sf-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ps-space-5) var(--ps-space-3);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+@media (min-width: 768px) {
+  .sf-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--ps-space-6) var(--ps-space-4);
+  }
+}
+@media (min-width: 1200px) {
+  .sf-grid--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.sf-card {
+  position: relative;
+  display: grid;
+  gap: var(--ps-space-2);
+  text-decoration: none;
+  border-radius: var(--ps-radius-lg);
+  transition: transform var(--ps-dur) var(--ps-ease);
+}
+.sf-card-tile {
+  position: relative;
+  aspect-ratio: 1;
+  border-radius: var(--ps-radius-lg);
+  background: var(--ps-stone);
+  overflow: hidden;
+  transition: box-shadow var(--ps-dur) var(--ps-ease);
+}
+.sf-card-tile img {
+  object-fit: contain;
+  transition: transform var(--ps-dur) var(--ps-ease);
+}
+.sf-card-badges {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  z-index: 1;
+}
+.sf-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--ps-surface);
+  color: var(--ps-ink);
+}
+.sf-tag--accent {
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+}
+.sf-tag--ink {
+  background: var(--ps-ink);
+  color: var(--ps-paper);
+}
+.sf-tag--out {
+  background: var(--ps-surface);
+  color: var(--ps-muted);
+}
+.sf-card-body {
+  display: grid;
+  gap: 2px;
+  padding-inline: 4px;
+}
+.sf-card-brand {
+  font-size: var(--ps-text-xs);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ps-muted);
+  font-weight: 600;
+}
+.sf-card-name {
+  font-size: var(--ps-text-md);
+  font-weight: 600;
+  line-height: 1.3;
+}
+.sf-card-name a {
+  text-decoration: none;
+}
+.sf-card-name a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--ps-radius-lg);
+} /* whole card clickable */
+.sf-price {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.sf-price--sale {
+  color: var(--sf-accent-text);
+}
+.sf-price s {
+  color: var(--ps-muted);
+  font-weight: 400;
+  font-size: 0.875em;
+}
+.sf-dots {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: var(--ps-text-xs);
+  color: var(--ps-muted);
+}
+.sf-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 99px;
+  border: 1px solid rgb(14 14 16 / 0.18);
+  flex: none;
+}
+@media (hover: hover) {
+  .sf-card:hover {
+    transform: translateY(-4px);
+  }
+  .sf-card:hover .sf-card-tile {
+    box-shadow: var(--ps-shadow-lift);
+  }
+  .sf-card:hover .sf-card-tile img {
+    transform: scale(1.04);
+  }
+}
+.sf-card:focus-within .sf-card-tile {
+  box-shadow: 0 0 0 3px var(--ps-accent);
+}
+.sf-card-name a:focus-visible {
+  outline: none;
+}
+
+/* ---------- carousel rail ---------- */
+.sf-rail {
+  position: relative;
+}
+.sf-rail-track {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(168px, 44%);
+  gap: var(--ps-space-3);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  list-style: none;
+  margin: 0 calc(-1 * var(--sf-gutter));
+  padding: 8px var(--sf-gutter) 16px;
+  scroll-padding-inline: var(--sf-gutter);
+}
+.sf-rail-track::-webkit-scrollbar {
+  display: none;
+}
+.sf-rail-track > li {
+  scroll-snap-align: start;
+}
+@media (min-width: 768px) {
+  .sf-rail-track {
+    grid-auto-columns: calc((100% - 2 * var(--sf-gutter) - 3 * 16px) / 3.3);
+    gap: var(--ps-space-4);
+  }
+}
+@media (min-width: 1200px) {
+  .sf-rail-track {
+    grid-auto-columns: calc((100% - 2 * var(--sf-gutter) - 4 * 16px) / 4.4);
+  }
+}
+.sf-rail-btns {
+  display: none;
+  gap: var(--ps-space-2);
+}
+@media (min-width: 768px) {
+  .sf-rail-btns {
+    display: flex;
+  }
+}
+.sf-round-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 99px;
+  border: var(--ps-border);
+  background: var(--ps-surface);
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  transition:
+    background var(--ps-dur-fast),
+    border-color var(--ps-dur-fast);
+}
+.sf-round-btn:hover:not(:disabled) {
+  border-color: var(--ps-ink);
+}
+.sf-round-btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}

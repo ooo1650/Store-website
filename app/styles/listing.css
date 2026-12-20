@@ -1,0 +1,192 @@
+/* ---------- listing ---------- */
+.sf-page-head {
+  padding-top: var(--ps-space-5);
+  display: grid;
+  gap: var(--ps-space-2);
+}
+.sf-page-head h1 {
+  font-size: var(--ps-display-md);
+}
+.sf-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-size: var(--ps-text-sm);
+  color: var(--ps-muted);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.sf-crumbs a {
+  color: var(--ps-ink-soft);
+  text-underline-offset: 3px;
+  display: inline-flex;
+  min-height: 24px;
+  align-items: center;
+}
+.sf-crumbs li + li::before {
+  content: "/";
+  margin-right: 6px;
+  color: var(--ps-line);
+}
+.sf-listing {
+  display: grid;
+  gap: var(--ps-space-5);
+  margin-top: var(--ps-space-4);
+}
+@media (min-width: 1024px) {
+  .sf-listing {
+    grid-template-columns: 256px minmax(0, 1fr);
+    gap: var(--ps-space-6);
+  }
+}
+.sf-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ps-space-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--ps-space-4);
+}
+.sf-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: var(--ps-space-2);
+}
+.sf-sort {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--ps-text-sm);
+}
+.sf-sort select {
+  width: auto;
+  min-width: 168px;
+}
+.sf-active {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ps-space-2);
+  margin-bottom: var(--ps-space-4);
+}
+.sf-active .ps-chip {
+  background: var(--ps-ink);
+  color: var(--ps-paper);
+  border-color: var(--ps-ink);
+}
+.sf-filters {
+  display: grid;
+  gap: var(--ps-space-5);
+  align-content: start;
+}
+.sf-filter-group {
+  display: grid;
+  gap: var(--ps-space-3);
+  padding-bottom: var(--ps-space-5);
+  border-bottom: var(--ps-border);
+}
+.sf-filter-group h2,
+.sf-filter-group h3 {
+  font-size: var(--ps-text-sm);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.sf-check-list {
+  display: grid;
+  gap: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.sf-check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 40px;
+  text-decoration: none;
+  font-size: var(--ps-text-sm);
+}
+.sf-check::before {
+  content: "";
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 1.5px solid var(--ps-line);
+  background: var(--ps-surface) center/14px no-repeat;
+  flex: none;
+}
+.sf-check[aria-current="true"]::before {
+  background-color: var(--ps-ink);
+  border-color: var(--ps-ink);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F6F5F2' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+}
+.sf-check small {
+  margin-left: auto;
+  color: var(--ps-muted);
+}
+.sf-size-filter {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(56px, 1fr));
+  gap: 8px;
+}
+.sf-size-filter a {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  border-radius: var(--ps-radius-sm);
+  border: var(--ps-border);
+  background: var(--ps-surface);
+  text-decoration: none;
+  font-size: var(--ps-text-sm);
+  font-weight: 600;
+}
+.sf-size-filter a[aria-current="true"] {
+  background: var(--ps-ink);
+  color: var(--ps-paper);
+  border-color: var(--ps-ink);
+}
+.sf-colour-filter {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  gap: 8px;
+}
+.sf-colour-filter a {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 8px 4px;
+  border-radius: var(--ps-radius-sm);
+  text-decoration: none;
+  font-size: var(--ps-text-xs);
+}
+.sf-colour-filter a .sf-dot {
+  width: 28px;
+  height: 28px;
+}
+.sf-colour-filter a[aria-current="true"] .sf-dot {
+  box-shadow:
+    0 0 0 2px var(--ps-paper),
+    0 0 0 4px var(--ps-ink);
+}
+.sf-price-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.sf-price-form label {
+  display: grid;
+  gap: 4px;
+  font-size: var(--ps-text-xs);
+  color: var(--ps-muted);
+  font-weight: 600;
+}
+.sf-price-form .ps-btn {
+  grid-column: 1 / -1;
+}
+.sf-load-more {
+  display: grid;
+  justify-items: center;
+  gap: var(--ps-space-3);
+  margin-top: var(--ps-space-6);
+}

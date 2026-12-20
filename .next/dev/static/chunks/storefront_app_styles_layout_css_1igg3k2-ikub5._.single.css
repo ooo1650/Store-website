@@ -1,0 +1,120 @@
+/* [project]/storefront/app/styles/layout.css [app-client] (css) */
+.sf-wrap {
+  width: 100%;
+  max-width: var(--sf-max);
+  padding-inline: var(--sf-gutter);
+  margin: 0 auto;
+}
+
+.sf-section {
+  margin-top: var(--sf-section-gap);
+}
+
+.sf-section-head {
+  justify-content: space-between;
+  align-items: end;
+  gap: var(--ps-space-4);
+  margin-bottom: var(--ps-space-5);
+  display: flex;
+}
+
+.sf-section-head h2 {
+  font-size: var(--ps-display-sm);
+}
+
+.sf-link {
+  font-size: var(--ps-text-sm);
+  text-underline-offset: 4px;
+  white-space: nowrap;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  font-weight: 600;
+  display: inline-flex;
+}
+
+.sf-meta {
+  font-size: var(--ps-text-md);
+  color: var(--ps-ink-soft);
+  font-weight: 500;
+}
+
+.sf-lede {
+  color: var(--ps-ink-soft);
+  font-size: var(--ps-text-lg);
+  max-width: 44ch;
+}
+
+.sf-muted {
+  color: var(--ps-muted);
+}
+
+.sf-small {
+  font-size: var(--ps-text-sm);
+}
+
+.sf-visually-hidden {
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  position: absolute !important;
+}
+
+.sf-skip {
+  z-index: 100;
+  background: var(--ps-ink);
+  color: var(--ps-paper);
+  border-radius: var(--ps-radius-sm);
+  padding: 12px 16px;
+  position: absolute;
+  top: -100px;
+  left: 8px;
+}
+
+.sf-skip:focus {
+  top: 8px;
+}
+
+.ps-btn {
+  text-decoration: none;
+}
+
+.ps-btn--lg {
+  min-height: 52px;
+  padding: 0 var(--ps-space-6);
+  font-size: var(--ps-text-md);
+}
+
+.ps-btn--block {
+  width: 100%;
+}
+
+.ps-btn:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+
+.ps-btn--ghost:hover:not(:disabled) {
+  background: var(--ps-surface);
+  filter: none;
+  border-color: var(--ps-ink);
+}
+
+.ps-chip {
+  white-space: nowrap;
+  text-decoration: none;
+  position: relative;
+}
+
+.ps-chip:after {
+  content: "";
+  position: absolute;
+  inset: -6px 0;
+}
+
+.ps-chip:hover {
+  border-color: var(--ps-ink);
+}
+
+/*# sourceMappingURL=storefront_app_styles_layout_css_1igg3k2-ikub5._.single.css.map*/

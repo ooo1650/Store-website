@@ -1,0 +1,247 @@
+/* [project]/storefront/app/styles/product-card.css [app-client] (css) */
+.sf-grid {
+  gap: var(--ps-space-5) var(--ps-space-3);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+}
+
+@media (min-width: 768px) {
+  .sf-grid {
+    gap: var(--ps-space-6) var(--ps-space-4);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1200px) {
+  .sf-grid--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.sf-card {
+  gap: var(--ps-space-2);
+  border-radius: var(--ps-radius-lg);
+  transition: transform var(--ps-dur) var(--ps-ease);
+  text-decoration: none;
+  display: grid;
+  position: relative;
+}
+
+.sf-card-tile {
+  aspect-ratio: 1;
+  border-radius: var(--ps-radius-lg);
+  background: var(--ps-stone);
+  transition: box-shadow var(--ps-dur) var(--ps-ease);
+  position: relative;
+  overflow: hidden;
+}
+
+.sf-card-tile img {
+  object-fit: contain;
+  transition: transform var(--ps-dur) var(--ps-ease);
+}
+
+.sf-card-badges {
+  z-index: 1;
+  flex-wrap: wrap;
+  gap: 6px;
+  display: flex;
+  position: absolute;
+  top: 10px;
+  left: 10px;
+}
+
+.sf-tag {
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  background: var(--ps-surface);
+  height: 24px;
+  color: var(--ps-ink);
+  border-radius: 999px;
+  align-items: center;
+  padding: 0 10px;
+  font-size: 11px;
+  font-weight: 700;
+  display: inline-flex;
+}
+
+.sf-tag--accent {
+  background: var(--ps-accent);
+  color: var(--ps-accent-ink);
+}
+
+.sf-tag--ink {
+  background: var(--ps-ink);
+  color: var(--ps-paper);
+}
+
+.sf-tag--out {
+  background: var(--ps-surface);
+  color: var(--ps-muted);
+}
+
+.sf-card-body {
+  gap: 2px;
+  padding-inline: 4px;
+  display: grid;
+}
+
+.sf-card-brand {
+  font-size: var(--ps-text-xs);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  color: var(--ps-muted);
+  font-weight: 600;
+}
+
+.sf-card-name {
+  font-size: var(--ps-text-md);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.sf-card-name a {
+  text-decoration: none;
+}
+
+.sf-card-name a:after {
+  content: "";
+  border-radius: var(--ps-radius-lg);
+  position: absolute;
+  inset: 0;
+}
+
+.sf-price {
+  font-variant-numeric: tabular-nums;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  font-weight: 600;
+  display: flex;
+}
+
+.sf-price--sale {
+  color: var(--sf-accent-text);
+}
+
+.sf-price s {
+  color: var(--ps-muted);
+  font-size: .875em;
+  font-weight: 400;
+}
+
+.sf-dots {
+  font-size: var(--ps-text-xs);
+  color: var(--ps-muted);
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  display: flex;
+}
+
+.sf-dot {
+  border: 1px solid #0e0e102e;
+  border-radius: 99px;
+  flex: none;
+  width: 14px;
+  height: 14px;
+}
+
+@media (hover: hover) {
+  .sf-card:hover {
+    transform: translateY(-4px);
+  }
+
+  .sf-card:hover .sf-card-tile {
+    box-shadow: var(--ps-shadow-lift);
+  }
+
+  .sf-card:hover .sf-card-tile img {
+    transform: scale(1.04);
+  }
+}
+
+.sf-card:focus-within .sf-card-tile {
+  box-shadow: 0 0 0 3px var(--ps-accent);
+}
+
+.sf-card-name a:focus-visible {
+  outline: none;
+}
+
+.sf-rail {
+  position: relative;
+}
+
+.sf-rail-track {
+  gap: var(--ps-space-3);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  margin: 0 calc(-1 * var(--sf-gutter));
+  padding: 8px var(--sf-gutter) 16px;
+  scroll-padding-inline: var(--sf-gutter);
+  grid-auto-columns: minmax(168px, 44%);
+  grid-auto-flow: column;
+  list-style: none;
+  display: grid;
+  overflow-x: auto;
+}
+
+.sf-rail-track::-webkit-scrollbar {
+  display: none;
+}
+
+.sf-rail-track > li {
+  scroll-snap-align: start;
+}
+
+@media (min-width: 768px) {
+  .sf-rail-track {
+    grid-auto-columns: calc((100% - 2 * var(--sf-gutter) - 3 * 16px) / 3.3);
+    gap: var(--ps-space-4);
+  }
+}
+
+@media (min-width: 1200px) {
+  .sf-rail-track {
+    grid-auto-columns: calc((100% - 2 * var(--sf-gutter) - 4 * 16px) / 4.4);
+  }
+}
+
+.sf-rail-btns {
+  gap: var(--ps-space-2);
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .sf-rail-btns {
+    display: flex;
+  }
+}
+
+.sf-round-btn {
+  border: var(--ps-border);
+  background: var(--ps-surface);
+  cursor: pointer;
+  width: 44px;
+  height: 44px;
+  transition: background var(--ps-dur-fast),
+    border-color var(--ps-dur-fast);
+  border-radius: 99px;
+  place-items: center;
+  display: inline-grid;
+}
+
+.sf-round-btn:hover:not(:disabled) {
+  border-color: var(--ps-ink);
+}
+
+.sf-round-btn:disabled {
+  opacity: .4;
+  cursor: default;
+}
+
+/*# sourceMappingURL=storefront_app_styles_product-card_css_1igg3k2-ikub5._.single.css.map*/
