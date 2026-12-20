@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
@@ -8,6 +9,9 @@ import { PHASE_DEVELOPMENT_SERVER } from "next/constants";
 // One .env for the whole repo (see .env.example): load it before reading any variable. forceReload is needed:
 // Next has already loaded (and cached) storefront/.env*, so a plain call would be ignored. Real env vars still win.
 loadEnvConfig(path.join(__dirname, ".."), process.env.NODE_ENV !== "production", undefined, true);
+
+// In the monorepo, packages/brand sits next to this folder; a standalone copy carries it in vendor/brand.
+const MONOREPO = fs.existsSync(path.join(__dirname, "..", "packages", "brand"));
 
 // Vercel demo builds: the site's own address (links, share images) is the project's production URL unless set.
 if (!process.env.NEXT_PUBLIC_SITE_URL && process.env.VERCEL_PROJECT_PRODUCTION_URL) {
@@ -27,8 +31,8 @@ const lanHosts = Object.values(os.networkInterfaces())
 // is fetched by the browser from NEXT_PUBLIC_API_BASE. Redirects and headers for Pages are in public/_redirects
 // and public/_headers. Development keeps a normal dev server with a proxy to Django (rewrites below).
 const base: NextConfig = {
-  // Monorepo: let the bundler see packages/brand.
-  turbopack: { root: path.join(__dirname, "..") },
+  // Monorepo: let the bundler see packages/brand. Standalone export (scripts/export-standalone.mjs): this folder.
+  turbopack: { root: MONOREPO ? path.join(__dirname, "..") : __dirname },
   transpilePackages: ["@premium-shoe/brand"],
   poweredByHeader: false,
   images: {

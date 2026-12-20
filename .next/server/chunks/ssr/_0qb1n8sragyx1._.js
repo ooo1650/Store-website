@@ -1,3 +1,0 @@
-(()=>{"use strict";module.exports=[13412,a=>{var b=a.i(64831);let c={name:"circle-check",size:24,node:[["circle",{cx:"12",cy:"12",r:"10",key:"1mglay"}],["path",{d:"m16 9-5.5 5.5L8 12",key:"xofnsj"}]],aliases:["check-circle-2"]};c.node;let d=(0,b.f)(c);a.s(["f",0,d],13412)},95971,18668,a=>{a.s(["J",0,function(a){return`/order?n=${encodeURIComponent(a)}`},"v",0,function(a){return(a??"").toUpperCase().replace(/[^A-Z0-9-]/g,"").slice(0,20)}],95971),a.s(["I",0,a=>`ps-order-${a}`,"k",0,"ps-checkout-contact-v1"],18668)}];})()
-
-//# sourceMappingURL=_0qb1n8sragyx1._.js.map

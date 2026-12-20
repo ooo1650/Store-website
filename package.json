@@ -8,10 +8,11 @@
     "build:demo": "NEXT_PUBLIC_DEMO=1 next build",
     "demo:snapshot": "node scripts/demo-snapshot.mjs",
     "typecheck": "next typegen && tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "sync-brand": "node scripts/sync-brand.mjs"
   },
   "dependencies": {
-    "@premium-shoe/brand": "*",
+    "@premium-shoe/brand": "file:./vendor/brand",
     "lucide-react": "^1.89.0",
     "next": "^16.5.1",
     "react": "^19.1.0",

@@ -1,6 +1,0 @@
-{
-  "version": 3,
-  "sources": [],
-  "sections": [
-    {"offset": {"line": 1, "column": 0}, "map": {"version":3,"sources":["turbopack:///[project]/storefront/app/styles/base.css"],"sourcesContent":[":root {\n  --ps-font-display: var(--sf-font-archivo), \"Arial Narrow\", Impact, sans-serif;\n  --ps-font-ui: var(--sf-font-inter), system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif;\n  --sf-accent-text: #b8400f;\n  --sf-gutter: 16px;\n  --sf-max: 1280px;\n  --sf-header-h: 64px;\n  --sf-section-gap: var(--ps-space-7);\n}\n@media (min-width: 768px) {\n  :root {\n    --sf-gutter: 24px;\n    --sf-section-gap: var(--ps-space-8);\n  }\n}\n@media (min-width: 1200px) {\n  :root {\n    --sf-gutter: 32px;\n  }\n}\n\nhtml {\n  scroll-padding-top: calc(var(--sf-header-h) + 16px);\n}\nbody {\n  display: flex;\n  flex-direction: column;\n  min-height: 100dvh;\n  overflow-x: clip;\n}\n#sf-shell {\n  flex: 1;\n  display: flex;\n  flex-direction: column;\n}\nmain {\n  flex: 1;\n}\n.ps-display {\n  word-spacing: 0.08em;\n}\na {\n  color: inherit;\n}\nbutton {\n  font: inherit;\n  color: inherit;\n}\nh1,\nh2,\nh3,\np {\n  margin: 0;\n}\n:focus-visible {\n  outline: 3px solid var(--ps-accent);\n  outline-offset: 2px;\n}\n"],"names":[],"mappings":"AAAA;;;;;;;;;;AASA;EACE;;;;;;AAKF;EACE;;;;;AAKF;;;;AAGA;;;;;;;AAMA;;;;;;AAKA;;;;AAGA;;;;AAGA;;;;AAGA;;;;;AAIA;;;;AAMA"}}]
-}
