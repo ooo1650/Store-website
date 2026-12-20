@@ -28,6 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
     openGraph: { siteName: s.shop_name, type: "website", locale: "en_NP" },
     twitter: { card: "summary_large_image" },
     formatDetection: { telephone: false },
+    ...(process.env.NEXT_PUBLIC_DEMO === "1" && { robots: { index: false, follow: false } }),
   };
 }
 
@@ -49,6 +50,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <CartProvider>
           {/* the page as one piece, so it can stretch at its ends (Elastic.tsx); nothing position: fixed inside */}
           <div id="sf-shell">
+            {process.env.NEXT_PUBLIC_DEMO === "1" && (
+              <p className="sf-demo-bar" role="note">
+                Demo shop: orders and payments are simulated and stay in this browser. Nothing is sent or charged.
+              </p>
+            )}
             <OfferBar bars={promo.bars} renderedAt={renderedAt} />
             <Header settings={settings} />
             <main id="main" tabIndex={-1}>

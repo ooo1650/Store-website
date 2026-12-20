@@ -338,7 +338,7 @@ self.__SERVER_FILES_MANIFEST={
     "transpilePackages": [
       "@premium-shoe/brand"
     ],
-    "repoRoot": "/home/ooo/Documents/Shoe",
+    "repoRoot": "/home/ooo/Documents/Shoe/storefront",
     "distDirRoot": ".next"
   },
   "appDir": "/home/ooo/Documents/Shoe/storefront",

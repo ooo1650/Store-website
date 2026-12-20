@@ -7,6 +7,11 @@
  */
 import "server-only";
 
+import fs from "node:fs";
+import path from "node:path";
+
+import { route, type Snapshot } from "./demo/router";
+
 import type {
   ArticleCard,
   ArticleDetail,
@@ -34,9 +39,21 @@ export async function publicGet<T>(path: string): Promise<T> {
   if (!path.startsWith("/api/public/") && path !== "/api/health/") {
     throw new Error(`storefront may only call the public API, got ${path}`);
   }
+  if (process.env.NEXT_PUBLIC_DEMO === "1") {
+    const { status, body } = route(demoSnapshot(), "GET", path);
+    if (status >= 400) throw new ApiError(status, path);
+    return body as T;
+  }
   const res = await fetch(`${BASE}${path}`);
   if (!res.ok) throw new ApiError(res.status, path);
   return res.json() as Promise<T>;
+}
+
+/** Demo builds read public/demo/snapshot.json (scripts/demo-snapshot.mjs) instead of the API. */
+let snap: Snapshot | null = null;
+function demoSnapshot(): Snapshot {
+  snap ??= JSON.parse(fs.readFileSync(path.join(process.cwd(), "public", "demo", "snapshot.json"), "utf8"));
+  return snap!;
 }
 
 /** Wraps a call so a page can render an error panel instead of failing the whole request. */

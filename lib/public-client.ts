@@ -4,6 +4,8 @@
  * Django); in production the reverse proxy routes /api/public/ straight to Django.
  */
 const BASE = (process.env.NEXT_PUBLIC_API_BASE ?? "").replace(/\/$/, "");
+/** Frontend-only demo (e.g. Vercel): answers come from a saved snapshot, orders stay in this browser. */
+export const DEMO = process.env.NEXT_PUBLIC_DEMO === "1";
 
 export class PublicApiError extends Error {
   constructor(
@@ -16,6 +18,12 @@ export class PublicApiError extends Error {
 
 export async function publicFetch<T>(path: string, init?: RequestInit): Promise<T> {
   if (!path.startsWith("/api/public/")) throw new Error(`storefront may only call the public API, got ${path}`);
+  if (DEMO) {
+    const { demoFetch } = await import("./demo/browser"); // only in demo builds (DEMO is inlined at build time)
+    const { status, body } = await demoFetch(path, init);
+    if (status >= 400) throw new PublicApiError(status, body as Record<string, unknown>);
+    return body as T;
+  }
   let res: Response;
   try {
     res = await fetch(`${BASE}${path}`, { ...init, credentials: "omit" });

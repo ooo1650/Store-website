@@ -1,0 +1,10 @@
+/* ---------- demo build only (NEXT_PUBLIC_DEMO=1): the "simulated" notice above the header ---------- */
+.sf-demo-bar {
+  margin: 0;
+  padding: 8px 16px;
+  background: var(--ps-ink);
+  color: var(--ps-paper);
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: center;
+}

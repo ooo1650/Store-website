@@ -5,6 +5,8 @@
   "scripts": {
     "dev": "next dev --port 3000",
     "build": "node scripts/check-api.mjs && next build",
+    "build:demo": "NEXT_PUBLIC_DEMO=1 next build",
+    "demo:snapshot": "node scripts/demo-snapshot.mjs",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run"
   },

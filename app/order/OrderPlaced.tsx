@@ -101,7 +101,8 @@ export function OrderPlaced({ callHours, shopPhone }: { callHours: number; shopP
           below.
         </p>
       )}
-      <OrderStatus initial={o} phone={saved.phone} />
+      {/* keyed on the fetched state: after eSewa the fresh order must replace the copy saved at checkout */}
+      <OrderStatus key={`${o.status}:${o.payment_status}`} initial={o} phone={saved.phone} />
       <p className="sf-small sf-muted">
         Track it any time at <Link href="/track">Track your order</Link> with your order number and mobile number.
       </p>

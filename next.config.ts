@@ -9,6 +9,11 @@ import { PHASE_DEVELOPMENT_SERVER } from "next/constants";
 // Next has already loaded (and cached) storefront/.env*, so a plain call would be ignored. Real env vars still win.
 loadEnvConfig(path.join(__dirname, ".."), process.env.NODE_ENV !== "production", undefined, true);
 
+// Vercel demo builds: the site's own address (links, share images) is the project's production URL unless set.
+if (!process.env.NEXT_PUBLIC_SITE_URL && process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+  process.env.NEXT_PUBLIC_SITE_URL = `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
+}
+
 const API = (process.env.API_BASE_URL ?? "http://localhost:8000").replace(/\/$/, "");
 
 // Dev: let phones on the same Wi-Fi load the dev server via this machine's LAN address (http://<laptop-ip>:3000).

@@ -2,7 +2,7 @@
  * eSewa online payment, browser side. The API signs the form (it holds the secret); the browser only posts it to
  * eSewa, which sends the customer back through the API to /order?n=…&pay=paid|pending|failed.
  */
-import { publicFetch } from "./public-client";
+import { DEMO, publicFetch } from "./public-client";
 
 export type EsewaForm = { action: string; fields: Record<string, string> };
 
@@ -30,6 +30,11 @@ export async function payWithEsewa(number: string, phone: string): Promise<void>
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ phone }),
   });
+  if (DEMO) {
+    // Demo: no real eSewa. The simulated payment succeeds and we go straight back to the order page.
+    window.location.assign((form as unknown as { demo_redirect: string }).demo_redirect);
+    return;
+  }
   if (!isEsewaFormUrl(form.action)) throw new Error("Unexpected payment page");
   const el = document.createElement("form");
   el.method = "POST";
